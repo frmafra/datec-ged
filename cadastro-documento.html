@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Documentos - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .upload-area {
+            border: 2px dashed var(--borda);
+            border-radius: 12px;
+            padding: 48px 24px;
+            text-align: center;
+            background: #F9FAFB;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: var(--azul-principal);
+            background: #EFF6FF;
+        }
+        .upload-area.dragover {
+            border-color: var(--azul-principal);
+            background: #DBEAFE;
+        }
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .file-preview {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+        }
+        .file-preview.active {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .file-info {
+            flex: 1;
+        }
+        .file-name {
+            font-weight: 600;
+            color: var(--texto);
+            margin-bottom: 4px;
+        }
+        .file-size {
+            font-size: 12px;
+            color: var(--cinza);
+        }
+        .destinatarios-group {
+            display: none;
+            margin-top: 16px;
+        }
+        .destinatarios-group.active {
+            display: block;
+        }
+        .checkbox-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .checkbox-item {
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-item:hover {
+            background: #F9FAFB;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="admin.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+                    <li><a href="cadastro-documento.html" class="active"><span class="menu-icon">📄</span> Documentos</a></li>
+                    <li><a href="cadastro-colaborador.html"><span class="menu-icon">👥</span> Colaboradores</a></li>
+                    <li><a href="gestao-senhas-admin.html"><span class="menu-icon">🔐</span> Senhas</a></li>
+                    <li><a href="metricas.html"><span class="menu-icon">📈</span> Métricas</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Cadastro de Documentos</h1></div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>Admin</strong><span>Gestão GED</span></div>
+                        <div class="user-avatar">AD</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="form-container">
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📋</span> Informações Básicas</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid">
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Título do Documento <span class="required">*</span></label>
+                                        <input type="text" class="form-input" placeholder="Ex: Política de Segurança da Informação">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tipo de Documento <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option value="">Selecione...</option>
+                                            <option>Política</option>
+                                            <option>Procedimento</option>
+                                            <option>Manual</option>
+                                            <option>Comunicado</option>
+                                            <option>Instrução de Trabalho</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Categoria <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option value="">Selecione...</option>
+                                            <option>Compliance</option>
+                                            <option>Segurança do Trabalho</option>
+                                            <option>RH</option>
+                                            <option>Operacional</option>
+                                            <option>Administrativo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Unidade de Origem <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option value="">Selecione...</option>
+                                            <option>Ibaté</option>
+                                            <option>Barretos</option>
+                                            <option>Jaboticabal</option>
+                                            <option>Matão</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Versão</label>
+                                        <input type="text" class="form-input" placeholder="Ex: v1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Vigência</label>
+                                        <input type="date" class="form-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📎</span> Upload do Arquivo</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                                    <div class="upload-icon">📤</div>
+                                    <p style="font-weight: 600; margin-bottom: 8px;">Clique para selecionar ou arraste o arquivo aqui</p>
+                                    <p style="font-size: 14px; color: var(--cinza);">PDF, DOCX, XLSX, PPTX ou imagens (máx 10MB)</p>
+                                    <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" onchange="handleFileSelect(event)">
+                                </div>
+                                <div class="file-preview" id="filePreview">
+                                    <span style="font-size: 32px;" id="fileIcon">📄</span>
+                                    <div class="file-info">
+                                        <div class="file-name" id="fileName"></div>
+                                        <div class="file-size" id="fileSize"></div>
+                                    </div>
+                                    <button class="btn btn-secondary btn-small" onclick="removeFile()">🗑️ Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>👥</span> Destinatários</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid full">
+                                    <div class="form-group">
+                                        <label class="form-label">Enviar para <span class="required">*</span></label>
+                                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                                            <label class="checkbox-label" style="cursor: pointer;">
+                                                <input type="radio" name="destinatarios" value="individual" onchange="toggleDestinatarios('individual')">
+                                                <span>Colaboradores específicos</span>
+                                            </label>
+                                            <label class="checkbox-label" style="cursor: pointer;">
+                                                <input type="radio" name="destinatarios" value="departamento" onchange="toggleDestinatarios('departamento')">
+                                                <span>Departamento(s)</span>
+                                            </label>
+                                            <label class="checkbox-label" style="cursor: pointer;">
+                                                <input type="radio" name="destinatarios" value="unidade" onchange="toggleDestinatarios('unidade')">
+                                                <span>Unidade(s)</span>
+                                            </label>
+                                            <label class="checkbox-label" style="cursor: pointer;">
+                                                <input type="radio" name="destinatarios" value="todos" onchange="toggleDestinatarios('todos')">
+                                                <span>Todos os colaboradores</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="destinatarios-group" id="destIndividual">
+                                        <label class="form-label">Selecione os colaboradores:</label>
+                                        <div class="checkbox-list">
+                                            <div class="checkbox-item"><input type="checkbox"> João Silva (001234)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Maria Santos (001235)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Pedro Oliveira (001236)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Ana Costa (001237)</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="destinatarios-group" id="destDepartamento">
+                                        <label class="form-label">Selecione os departamentos:</label>
+                                        <div class="checkbox-list">
+                                            <div class="checkbox-item"><input type="checkbox"> RH (15 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Operacional (50 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Administrativo (10 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> TI (8 colaboradores)</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="destinatarios-group" id="destUnidade">
+                                        <label class="form-label">Selecione as unidades:</label>
+                                        <div class="checkbox-list">
+                                            <div class="checkbox-item"><input type="checkbox"> Ibaté (80 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Barretos (45 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Jaboticabal (30 colaboradores)</div>
+                                            <div class="checkbox-item"><input type="checkbox"> Matão (25 colaboradores)</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="destinatarios-group" id="destTodos">
+                                        <div class="alert alert-warning">
+                                            <span>⚠️</span>
+                                            <span>Este documento será enviado para <strong>todos os 180 colaboradores</strong> do sistema.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>⚙️</span> Configurações</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid full">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="obrigatorio" checked>
+                                        <label for="obrigatorio">Leitura obrigatória</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Prazo para leitura</label>
+                                        <select class="form-select">
+                                            <option>Sem prazo</option>
+                                            <option>3 dias</option>
+                                            <option selected>7 dias</option>
+                                            <option>15 dias</option>
+                                            <option>30 dias</option>
+                                            <option>Data específica</option>
+                                        </select>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="confirmacao" checked>
+                                        <label for="confirmacao">Exigir confirmação de leitura</label>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="assinatura">
+                                        <label for="assinatura">Exigir assinatura digital</label>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="notificar" checked>
+                                        <label for="notificar">Notificar por email</label>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="lembretes">
+                                        <label for="lembretes">Enviar lembretes automáticos</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📝</span> Observações</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <div class="form-group">
+                                    <label class="form-label">Instruções ou observações adicionais</label>
+                                    <textarea class="form-input" style="min-height: 100px; resize: vertical;" placeholder="Ex: Este documento substitui a versão anterior de 2024"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="admin.html" class="btn btn-secondary">❌ Cancelar</a>
+                        <button class="btn btn-primary" onclick="publicarDocumento()">📤 Publicar Documento</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="successModal" onclick="handleOverlayClick(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">✅ Documento publicado com sucesso!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Título:</span>
+                        <span class="modal-info-value">Política de Segurança</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Destinatários:</span>
+                        <span class="modal-info-value">180 colaboradores</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Prazo:</span>
+                        <span class="modal-info-value">7 dias</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Status:</span>
+                        <span class="modal-info-value">Publicado</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" style="flex: 1;" onclick="publicarOutro()">📄 Publicar Outro</button>
+                <button class="btn btn-primary" style="flex: 1;" onclick="voltarAdmin()">✅ Concluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(h){h.classList.toggle('active');h.nextElementSibling.classList.toggle('active')}
+        
+        const uploadArea=document.getElementById('uploadArea');
+        uploadArea.addEventListener('dragover',(e)=>{e.preventDefault();uploadArea.classList.add('dragover')});
+        uploadArea.addEventListener('dragleave',()=>{uploadArea.classList.remove('dragover')});
+        uploadArea.addEventListener('drop',(e)=>{
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file=e.dataTransfer.files[0];
+            if(file)handleFile(file);
+        });
+
+        function handleFileSelect(e){
+            const file=e.target.files[0];
+            if(file)handleFile(file);
+        }
+
+        function handleFile(file){
+            const maxSize=10*1024*1024;
+            if(file.size>maxSize){alert('⚠️ Arquivo muito grande! Máximo 10MB');return}
+            
+            const ext=file.name.split('.').pop().toLowerCase();
+            const icons={
+                pdf:'📕',doc:'📘',docx:'📘',xls:'📗',xlsx:'📗',
+                ppt:'📙',pptx:'📙',jpg:'🖼️',jpeg:'🖼️',png:'🖼️'
+            };
+            
+            document.getElementById('fileIcon').textContent=icons[ext]||'📄';
+            document.getElementById('fileName').textContent=file.name;
+            document.getElementById('fileSize').textContent=(file.size/1024/1024).toFixed(2)+' MB';
+            document.getElementById('filePreview').classList.add('active');
+            uploadArea.style.display='none';
+        }
+
+        function removeFile(){
+            document.getElementById('filePreview').classList.remove('active');
+            uploadArea.style.display='block';
+            document.getElementById('fileInput').value='';
+        }
+
+        function toggleDestinatarios(tipo){
+            document.querySelectorAll('.destinatarios-group').forEach(el=>el.classList.remove('active'));
+            const map={
+                individual:'destIndividual',
+                departamento:'destDepartamento',
+                unidade:'destUnidade',
+                todos:'destTodos'
+            };
+            if(map[tipo])document.getElementById(map[tipo]).classList.add('active');
+        }
+
+        function publicarDocumento(){
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function publicarOutro(){
+            document.getElementById('successModal').classList.remove('active');
+            window.location.reload();
+        }
+
+        function voltarAdmin(){
+            window.location.href='admin.html';
+        }
+
+        function handleOverlayClick(e){
+            if(e.target.classList.contains('modal-overlay')){
+                e.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

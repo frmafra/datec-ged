@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html" class="active"><span class="menu-icon">📊</span> Dashboard</a></li>
+                    <li><a href="documentos-pendentes.html"><span class="menu-icon">📋</span> Meus Documentos</a></li>
+                    <li><a href="#"><span class="menu-icon">✍️</span> Documentos Assinados</a></li>
+                    <li><a href="#"><span class="menu-icon">📈</span> Meu Compliance</a></li>
+                    <li><a href="#"><span class="menu-icon">👤</span> Meu Perfil</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Dashboard</h1></div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>João Silva</strong><span>Matrícula: 001234</span></div>
+                        <div class="user-avatar">JS</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Pendentes</span><span class="card-icon">📋</span></div>
+                        <div class="card-value">5</div>
+                        <div class="card-label">documentos aguardando leitura</div>
+                        <div class="card-footer"><span style="color: var(--critico);">3 críticos</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Compliance</span><span class="card-icon">📊</span></div>
+                        <div class="card-value">78%</div>
+                        <div class="card-label">índice de conformidade</div>
+                        <div class="card-footer">Meta: 90%</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Último Acesso</span><span class="card-icon">🕐</span></div>
+                        <div class="card-value" style="font-size: 20px;">Hoje</div>
+                        <div class="card-label">09:30 - 04/10/2025</div>
+                        <div class="card-footer">Bem-vindo de volta!</div>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Documentos Urgentes <span class="badge badge-critica">3</span></h2>
+                        <a href="documentos-pendentes.html" class="link-secondary">Ver todos →</a>
+                    </div>
+                    <ul class="document-list">
+                        <li class="document-item">
+                            <div class="document-info">
+                                <h3 class="document-title">Código de Conduta e Ética</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-rh">RH</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 02/10/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 3 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Ler Agora</a></div>
+                        </li>
+                        <li class="document-item">
+                            <div class="document-info">
+                                <h3 class="document-title">Procedimento de Segurança em Altura</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-procedimentos">Procedimentos</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 01/10/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 2 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Ler Agora</a></div>
+                        </li>
+                        <li class="document-item">
+                            <div class="document-info">
+                                <h3 class="document-title">Uso Obrigatório de EPIs - Atualização</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-epi">EPIs</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 30/09/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 1 dia</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Ler Agora</a></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

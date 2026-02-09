@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Colaborador - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-container { background: white; border-radius: 12px; border: 1px solid var(--borda); overflow: hidden; margin-bottom: var(--spacing-lg); }
+        .accordion-section { border-bottom: 1px solid var(--borda); }
+        .accordion-section:last-child { border-bottom: none; }
+        .accordion-header { padding: 20px 24px; background: #F9FAFB; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; user-select: none; }
+        .accordion-header:hover { background: #F3F4F6; }
+        .accordion-header.active { background: #EFF6FF; }
+        .accordion-title { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--texto); font-size: 16px; }
+        .accordion-arrow { font-size: 20px; color: var(--cinza); transition: transform 0.3s; }
+        .accordion-header.active .accordion-arrow { transform: rotate(180deg); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-content.active { max-height: 3000px; }
+        .accordion-body { padding: 24px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .form-grid.full { grid-template-columns: 1fr; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-label { font-size: 14px; font-weight: 500; color: var(--texto); }
+        .required { color: var(--critico); }
+        .form-input, .form-select { padding: 10px 14px; border: 1px solid var(--borda); border-radius: 8px; font-size: 14px; background: white; font-family: inherit; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--azul-principal); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .form-input[readonly] { background: #F9FAFB; color: var(--cinza); cursor: not-allowed; }
+        .input-with-button { display: flex; gap: 8px; }
+        .input-with-button .form-input { flex: 1; }
+        .btn-icon { padding: 10px 16px; background: #F3F4F6; border: 1px solid var(--borda); border-radius: 8px; cursor: pointer; font-size: 14px; font-family: inherit; white-space: nowrap; }
+        .btn-icon:hover { background: #E5E7EB; }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; }
+        .checkbox-group input { width: 18px; height: 18px; cursor: pointer; }
+        .checkbox-group label { cursor: pointer; font-size: 14px; }
+        .alert { padding: 14px 16px; border-radius: 8px; font-size: 14px; display: flex; gap: 12px; margin-top: 16px; background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E; }
+        .form-footer { padding: 24px; background: #F9FAFB; border-top: 1px solid var(--borda); display: flex; justify-content: flex-end; gap: 16px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: white; border-radius: 12px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .modal-header { padding: 24px; border-bottom: 1px solid var(--borda); }
+        .modal-title { font-size: 20px; font-weight: 600; color: var(--texto); }
+        .modal-body { padding: 24px; }
+        .modal-info { background: #F9FAFB; border: 1px solid var(--borda); border-radius: 8px; padding: 16px; }
+        .modal-info-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--borda); }
+        .modal-info-item:last-child { border-bottom: none; }
+        .modal-info-label { color: var(--cinza); font-size: 14px; }
+        .modal-info-value { font-weight: 600; color: var(--texto); font-size: 14px; font-family: monospace; }
+        .modal-footer { padding: 24px; background: #F9FAFB; border-top: 1px solid var(--borda); display: flex; gap: 12px; flex-wrap: wrap; }
+        .modal-footer .btn { flex: 1; min-width: 120px; justify-content: center; }
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="admin.html"><span class="menu-icon">📄</span> Documentos</a></li>
+                    <li><a href="cadastro-colaborador.html" class="active"><span class="menu-icon">👥</span> Colaboradores</a></li>
+                    <li><a href="metricas.html"><span class="menu-icon">📊</span> Relatórios</a></li>
+                    <li><a href="#"><span class="menu-icon">⚙️</span> Configurações</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Novo Colaborador</h1></div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>Admin</strong><span>Gestão GED</span></div>
+                        <div class="user-avatar">AD</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="form-container">
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>👤</span> Dados Pessoais</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid">
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Nome Completo <span class="required">*</span></label>
+                                        <input type="text" class="form-input" placeholder="Digite o nome completo">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">CPF <span class="required">*</span></label>
+                                        <input type="text" class="form-input" id="cpf" placeholder="000.000.000-00" maxlength="14">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Nascimento</label>
+                                        <input type="date" class="form-input">
+                                    </div>
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Sexo</label>
+                                        <select class="form-select">
+                                            <option>Selecione...</option>
+                                            <option>Masculino</option>
+                                            <option>Feminino</option>
+                                            <option>Não-binário</option>
+                                            <option>Não informar</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>💼</span> Dados Corporativos</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Matrícula <span class="required">*</span></label>
+                                        <input type="text" class="form-input" value="001234" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Cargo <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option>Selecione...</option>
+                                            <option>Auxiliar Operacional</option>
+                                            <option>Analista</option>
+                                            <option>Coordenador</option>
+                                            <option>Gerente</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Departamento <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option>Selecione...</option>
+                                            <option>RH</option>
+                                            <option>Operacional</option>
+                                            <option>Administrativo</option>
+                                            <option>TI</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Unidade <span class="required">*</span></label>
+                                        <select class="form-select">
+                                            <option>Selecione...</option>
+                                            <option>Ibaté</option>
+                                            <option>Barretos</option>
+                                            <option>Jaboticabal</option>
+                                            <option>Matão</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Gestor Direto</label>
+                                        <select class="form-select">
+                                            <option>Selecione...</option>
+                                            <option>Carlos Silva - Gerente</option>
+                                            <option>Ana Santos - Coordenadora</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Data de Admissão <span class="required">*</span></label>
+                                        <input type="date" class="form-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📞</span> Contatos</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Email Corporativo <span class="required">*</span></label>
+                                        <input type="email" class="form-input" placeholder="usuario@datec.com.br">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email Pessoal</label>
+                                        <input type="email" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Telefone</label>
+                                        <input type="tel" class="form-input" id="telefone" placeholder="(00) 0000-0000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Celular/WhatsApp <span class="required">*</span></label>
+                                        <input type="tel" class="form-input" id="celular" placeholder="(00) 00000-0000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📍</span> Endereço</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">CEP</label>
+                                        <div class="input-with-button">
+                                            <input type="text" class="form-input" id="cep" placeholder="00000-000">
+                                            <button class="btn-icon" onclick="buscarCEP()">🔍 Buscar</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Número</label>
+                                        <input type="text" class="form-input">
+                                    </div>
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label class="form-label">Logradouro</label>
+                                        <input type="text" class="form-input" id="logradouro">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Bairro</label>
+                                        <input type="text" class="form-input" id="bairro">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Cidade</label>
+                                        <input type="text" class="form-input" id="cidade">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-section">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>🔐</span> Credenciais de Acesso</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <div class="form-grid full">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="auto-user" checked>
+                                        <label for="auto-user">Gerar usuário automaticamente</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Usuário</label>
+                                        <input type="text" class="form-input" value="001234" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Senha Temporária</label>
+                                        <div class="input-with-button">
+                                            <input type="password" class="form-input" id="password" value="Dt@c2025!" readonly>
+                                            <button class="btn-icon" onclick="gerarSenha()">🔄 Gerar Nova</button>
+                                        </div>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="show-password">
+                                        <label for="show-password" onclick="togglePassword()">Mostrar senha</label>
+                                    </div>
+                                    <div class="alert">
+                                        <span>⚠️</span>
+                                        <span>O colaborador será obrigado a trocar a senha no primeiro acesso</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <a href="admin.html" class="btn btn-secondary">❌ Cancelar</a>
+                        <button class="btn btn-primary" onclick="showSuccessModal()">💾 Salvar Colaborador</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="successModal" onclick="handleOverlayClick(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">✅ Colaborador cadastrado com sucesso!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Nome:</span>
+                        <span class="modal-info-value">João da Silva</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Matrícula:</span>
+                        <span class="modal-info-value">001234</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Email:</span>
+                        <span class="modal-info-value">joao.silva@datec.com.br</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Usuário:</span>
+                        <span class="modal-info-value">001234</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span class="modal-info-label">Senha:</span>
+                        <span class="modal-info-value" id="modalPassword">Dt@c2025!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="enviarEmail()">📧 Enviar por email</button>
+                <button class="btn btn-secondary" onclick="copiarCredenciais()">📋 Copiar</button>
+                <button class="btn btn-primary" onclick="closeModal()">✅ Concluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(h){h.classList.toggle('active');h.nextElementSibling.classList.toggle('active')}
+        function showSuccessModal(){document.getElementById('modalPassword').textContent=document.getElementById('password').value;document.getElementById('successModal').classList.add('active')}
+        function closeModal(){document.getElementById('successModal').classList.remove('active');window.location.href='admin.html'}
+        function handleOverlayClick(e){if(e.target.id==='successModal')closeModal()}
+        function gerarSenha(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$%';let s='Dt@c';for(let i=0;i<6;i++)s+=c.charAt(Math.floor(Math.random()*c.length));document.getElementById('password').value=s}
+        function togglePassword(){const p=document.getElementById('password');const c=document.getElementById('show-password');p.type=c.checked?'text':'password'}
+        function buscarCEP(){const cep=document.getElementById('cep').value;if(cep.length>=8){document.getElementById('logradouro').value='Rua Exemplo';document.getElementById('bairro').value='Centro';document.getElementById('cidade').value='Ibaté';alert('✅ CEP encontrado!')}else{alert('⚠️ Digite um CEP válido')}}
+        function enviarEmail(){alert('✅ Credenciais enviadas por email!')}
+        function copiarCredenciais(){const t='Usuário: 001234\nSenha: '+document.getElementById('password').value;if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('✅ Credenciais copiadas!')).catch(()=>alert('⚠️ Erro'))}else{alert('✅ '+t)}}
+        const cpf=document.getElementById('cpf');if(cpf)cpf.addEventListener('input',function(e){let v=e.target.value.replace(/\D/g,'');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');e.target.value=v});
+        const cep=document.getElementById('cep');if(cep)cep.addEventListener('input',function(e){let v=e.target.value.replace(/\D/g,'');v=v.replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v});
+        const tel=document.getElementById('telefone');if(tel)tel.addEventListener('input',function(e){let v=e.target.value.replace(/\D/g,'');v=v.replace(/(\d{2})(\d)/,'($1) $2');v=v.replace(/(\d{4})(\d)/,'$1-$2');e.target.value=v});
+        const cel=document.getElementById('celular');if(cel)cel.addEventListener('input',function(e){let v=e.target.value.replace(/\D/g,'');v=v.replace(/(\d{2})(\d)/,'($1) $2');v=v.replace(/(\d{5})(\d)/,'$1-$2');e.target.value=v});
+    </script>
+</body>
+</html>

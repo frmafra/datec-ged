@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload em Massa - Colaboradores | GED Datec</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 250px;
+            height: calc(100vh - 80px);
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 15px 30px;
+            color: #333;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #f0f0f0;
+            border-left: 4px solid #667eea;
+            padding-left: 26px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            margin-top: 80px;
+            padding: 40px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-title {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-download-template {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-download-template:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 60px;
+            text-align: center;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .upload-area:hover {
+            background: #f0f3ff;
+            border-color: #5568d3;
+        }
+
+        .upload-area.dragover {
+            background: #e8ecff;
+            border-color: #4455c2;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .upload-hint {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-info {
+            background: #e8f5e9;
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .file-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .file-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .preview-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .preview-section.show {
+            display: block;
+        }
+
+        .preview-header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-count {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .preview-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #333;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .preview-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .preview-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-valid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .validation-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .summary-card.success {
+            border-color: #28a745;
+        }
+
+        .summary-card.error {
+            border-color: #dc3545;
+        }
+
+        .summary-card.warning {
+            border-color: #ffc107;
+        }
+
+        .summary-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .summary-number.success {
+            color: #28a745;
+        }
+
+        .summary-number.error {
+            color: #dc3545;
+        }
+
+        .summary-number.warning {
+            color: #ffc107;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+
+        .btn-import {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-import:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-import:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .progress-section.show {
+            display: block;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon.success {
+            color: #28a745;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-modal {
+            background: #667eea;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .btn-modal:hover {
+            background: #5568d3;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+
+            .validation-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">📊 GED Datec - Administração</div>
+        <div class="user-info">
+            <span>👤 Administrador</span>
+            <div class="user-avatar">A</div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="admin.html" class="menu-item">🏠 Dashboard</a>
+        <a href="cadastro-documento.html" class="menu-item">📄 Documentos</a>
+        <a href="cadastro-colaborador.html" class="menu-item">👤 Novo Colaborador</a>
+        <a href="upload-colaboradores.html" class="menu-item active">📤 Upload em Massa</a>
+        <a href="gestao-senhas-admin.html" class="menu-item">🔐 Gestão de Senhas</a>
+        <a href="metricas.html" class="menu-item">📊 Relatórios</a>
+        <a href="index.html" class="menu-item">🚪 Sair</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-title">📤 Upload em Massa de Colaboradores</h1>
+        <p class="page-subtitle">Importe múltiplos colaboradores de uma vez usando planilha Excel</p>
+
+        <!-- Card de Upload -->
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    📋 Importar Planilha de Colaboradores
+                </h2>
+                <button class="btn-download-template" onclick="downloadTemplate()">
+                    📥 Baixar Template Excel
+                </button>
+            </div>
+
+            <!-- Instruções -->
+            <div class="instructions">
+                <h3>⚠️ Instruções Importantes:</h3>
+                <ul>
+                    <li><strong>Baixe o template Excel</strong> usando o botão acima</li>
+                    <li>Preencha <strong>uma linha por colaborador</strong></li>
+                    <li><strong>Não altere os nomes das colunas</strong> (primeira linha)</li>
+                    <li>CPF deve estar no formato: <strong>000.000.000-00</strong></li>
+                    <li>Telefone: <strong>(00) 0000-0000</strong> | Celular: <strong>(00) 00000-0000</strong></li>
+                    <li>CEP: <strong>00000-000</strong></li>
+                    <li>Data de nascimento e admissão: <strong>DD/MM/AAAA</strong></li>
+                    <li>Formatos aceitos: <strong>.xlsx, .xls, .csv</strong></li>
+                    <li>Tamanho máximo: <strong>5MB</strong></li>
+                    <li>Máximo de colaboradores por upload: <strong>100</strong></li>
+                </ul>
+            </div>
+
+            <!-- Área de Upload -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Arraste o arquivo Excel aqui</div>
+                <div class="upload-hint">ou clique para selecionar do seu computador</div>
+                <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls,.csv">
+            </div>
+
+            <!-- Info do Arquivo -->
+            <div class="file-info" id="fileInfo">
+                <div class="file-name" id="fileName">📄 arquivo.xlsx</div>
+                <div class="file-details" id="fileDetails">Tamanho: 0 KB | Linhas: 0</div>
+            </div>
+        </div>
+
+        <!-- Seção de Preview -->
+        <div class="preview-section" id="previewSection">
+            <div class="content-card">
+                <div class="preview-header">
+                    <span>👁️ Preview dos Dados</span>
+                    <span class="preview-count" id="previewCount">0 colaboradores</span>
+                </div>
+
+                <!-- Resumo de Validação -->
+                <div class="validation-summary">
+                    <div class="summary-card success">
+                        <div class="summary-number success" id="validCount">0</div>
+                        <div class="summary-label">✅ Válidos</div>
+                    </div>
+                    <div class="summary-card error">
+                        <div class="summary-number error" id="errorCount">0</div>
+                        <div class="summary-label">❌ Com Erros</div>
+                    </div>
+                    <div class="summary-card warning">
+                        <div class="summary-number warning" id="warningCount">0</div>
+                        <div class="summary-label">⚠️ Avisos</div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Preview -->
+                <div style="overflow-x: auto;">
+                    <table class="preview-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Email</th>
+                                <th>Cargo</th>
+                                <th>Departamento</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewTableBody">
+                            <!-- Linhas serão adicionadas via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="action-buttons">
+                    <button class="btn btn-cancel" onclick="cancelImport()">❌ Cancelar</button>
+                    <button class="btn btn-import" id="btnImport" onclick="startImport()" disabled>
+                        ✅ Importar Colaboradores
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Progresso -->
+        <div class="progress-section" id="progressSection">
+            <div class="content-card">
+                <h3 style="margin-bottom: 20px; text-align: center;">⏳ Importando Colaboradores...</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar">0%</div>
+                </div>
+                <div class="progress-text" id="progressText">Processando...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">✅</div>
+            <h2 class="modal-title">Importação Concluída!</h2>
+            <p class="modal-message" id="modalMessage">
+                0 colaboradores foram cadastrados com sucesso!
+            </p>
+            <button class="btn-modal" onclick="closeModal()">OK, Entendi</button>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let uploadedData = [];
+        let validRecords = 0;
+        let errorRecords = 0;
+        let warningRecords = 0;
+
+        // Setup da área de upload
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) handleFile(file);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) handleFile(file);
+        });
+
+        // Função para baixar template
+        function downloadTemplate() {
+            // Criar CSV do template
+            const template = `Nome Completo,CPF,Data de Nascimento,Sexo,Cargo,Departamento,Unidade,Gestor Imediato,Data de Admissão,Email Corporativo,Email Pessoal,Telefone Fixo,Celular WhatsApp,CEP,Logradouro,Número,Complemento,Bairro,Cidade,Estado
+João da Silva,123.456.789-00,15/03/1985,M,Operador,Operacional,Ibaté,Maria Santos,01/01/2020,joao.silva@datec.com.br,joao@email.com,(16) 3343-1500,(16) 99999-0001,14815-000,Rua das Flores,100,Apto 101,Centro,Ibaté,SP
+Maria Santos,987.654.321-00,20/07/1990,F,Supervisora,Operacional,Ibaté,Carlos Oliveira,15/02/2019,maria.santos@datec.com.br,maria@email.com,(16) 3343-1501,(16) 99999-0002,14815-010,Av. Principal,200,,Jardim Industrial,Ibaté,SP
+Carlos Oliveira,456.789.123-00,10/11/1982,M,Gerente,Operacional,Ibaté,Diretor,01/06/2018,carlos.oliveira@datec.com.br,carlos@email.com,(16) 3343-1502,(16) 99999-0003,14815-020,Rua do Comércio,300,Sala 5,Centro,Ibaté,SP`;
+
+            // Criar blob e download
+            const blob = new Blob(['\uFEFF' + template], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'template-colaboradores-datec.csv';
+            link.click();
+            
+            alert('✅ Template baixado com sucesso!\n\nAbra o arquivo no Excel, preencha os dados e salve como .xlsx antes de fazer o upload.');
+        }
+
+        // Função para processar arquivo
+        function handleFile(file) {
+            // Validar tipo
+            if (!file.name.match(/\.(xlsx|xls|csv)$/i)) {
+                alert('❌ Formato inválido! Use apenas arquivos Excel (.xlsx, .xls) ou CSV.');
+                return;
+            }
+
+            // Validar tamanho (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('❌ Arquivo muito grande! Tamanho máximo: 5MB');
+                return;
+            }
+
+            // Mostrar info do arquivo
+            document.getElementById('fileInfo').classList.add('show');
+            document.getElementById('fileName').textContent = `📄 ${file.name}`;
+            document.getElementById('fileDetails').textContent = 
+                `Tamanho: ${(file.size / 1024).toFixed(2)} KB | Tipo: ${file.name.split('.').pop().toUpperCase()}`;
+
+            // Simular leitura do arquivo
+            setTimeout(() => {
+                parseFileData(file);
+            }, 1000);
+        }
+
+        // Função para simular parsing do arquivo
+        function parseFileData(file) {
+            // DADOS MOCKADOS para demonstração
+            uploadedData = [
+                {
+                    nome: 'João da Silva',
+                    cpf: '123.456.789-00',
+                    email: 'joao.silva@datec.com.br',
+                    cargo: 'Operador',
+                    departamento: 'Operacional',
+                    status: 'valid'
+                },
+                {
+                    nome: 'Maria Santos',
+                    cpf: '987.654.321-00',
+                    email: 'maria.santos@datec.com.br',
+                    cargo: 'Supervisora',
+                    departamento: 'Operacional',
+                    status: 'valid'
+                },
+                {
+                    nome: 'Carlos Oliveira',
+                    cpf: '456.789.123-00',
+                    email: 'carlos.oliveira@datec.com.br',
+                    cargo: 'Gerente',
+                    departamento: 'Operacional',
+                    status: 'valid'
+                },
+                {
+                    nome: 'Ana Paula',
+                    cpf: '111.222.333-44',
+                    email: 'ana.paula@datec.com.br',
+                    cargo: 'Analista',
+                    departamento: 'Administrativo',
+                    status: 'warning',
+                    message: 'Email já cadastrado'
+                },
+                {
+                    nome: 'Pedro Costa',
+                    cpf: '999.888.777-',
+                    email: 'pedro@email',
+                    cargo: '',
+                    departamento: 'RH',
+                    status: 'error',
+                    message: 'CPF inválido, Email inválido, Cargo obrigatório'
+                }
+            ];
+
+            // Mostrar preview
+            showPreview();
+        }
+
+        // Função para mostrar preview
+        function showPreview() {
+            const tbody = document.getElementById('previewTableBody');
+            tbody.innerHTML = '';
+
+            validRecords = 0;
+            errorRecords = 0;
+            warningRecords = 0;
+
+            uploadedData.forEach((record, index) => {
+                const row = tbody.insertRow();
+                
+                row.insertCell(0).textContent = index + 1;
+                row.insertCell(1).textContent = record.nome;
+                row.insertCell(2).textContent = record.cpf;
+                row.insertCell(3).textContent = record.email;
+                row.insertCell(4).textContent = record.cargo;
+                row.insertCell(5).textContent = record.departamento;
+                
+                const statusCell = row.insertCell(6);
+                let statusHTML = '';
+                
+                if (record.status === 'valid') {
+                    statusHTML = '<span class="status-badge status-valid">✅ Válido</span>';
+                    validRecords++;
+                } else if (record.status === 'error') {
+                    statusHTML = `<span class="status-badge status-error">❌ ${record.message}</span>`;
+                    errorRecords++;
+                } else if (record.status === 'warning') {
+                    statusHTML = `<span class="status-badge status-warning">⚠️ ${record.message}</span>`;
+                    warningRecords++;
+                }
+                
+                statusCell.innerHTML = statusHTML;
+            });
+
+            // Atualizar contadores
+            document.getElementById('validCount').textContent = validRecords;
+            document.getElementById('errorCount').textContent = errorRecords;
+            document.getElementById('warningCount').textContent = warningRecords;
+            document.getElementById('previewCount').textContent = `${uploadedData.length} colaboradores`;
+
+            // Habilitar/desabilitar botão de importar
+            const btnImport = document.getElementById('btnImport');
+            if (validRecords > 0) {
+                btnImport.disabled = false;
+            } else {
+                btnImport.disabled = true;
+            }
+
+            // Mostrar seção de preview
+            document.getElementById('previewSection').classList.add('show');
+        }
+
+        // Função para cancelar importação
+        function cancelImport() {
+            if (confirm('⚠️ Deseja realmente cancelar? Os dados não serão importados.')) {
+                location.reload();
+            }
+        }
+
+        // Função para iniciar importação
+        function startImport() {
+            if (errorRecords > 0) {
+                if (!confirm(`⚠️ Existem ${errorRecords} registros com erro que serão ignorados.\n\n✅ ${validRecords} registros válidos serão importados.\n\nDeseja continuar?`)) {
+                    return;
+                }
+            }
+
+            // Esconder preview e mostrar progresso
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('progressSection').classList.add('show');
+
+            // Simular progresso
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                progressBar.textContent = progress + '%';
+                
+                if (progress <= 30) {
+                    progressText.textContent = 'Validando dados...';
+                } else if (progress <= 60) {
+                    progressText.textContent = 'Criando usuários...';
+                } else if (progress <= 90) {
+                    progressText.textContent = 'Gerando credenciais...';
+                } else {
+                    progressText.textContent = 'Finalizando...';
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        showSuccess();
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        // Função para mostrar sucesso
+        function showSuccess() {
+            document.getElementById('progressSection').classList.remove('show');
+            document.getElementById('modalMessage').textContent = 
+                `${validRecords} colaboradores foram cadastrados com sucesso!\n\nSenhas geradas e enviadas por email.`;
+            document.getElementById('successModal').classList.add('show');
+        }
+
+        // Função para fechar modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+            location.reload();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentos Pendentes - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+                    <li><a href="documentos-pendentes.html" class="active"><span class="menu-icon">📋</span> Meus Documentos</a></li>
+                    <li><a href="#"><span class="menu-icon">✍️</span> Documentos Assinados</a></li>
+                    <li><a href="#"><span class="menu-icon">📈</span> Meu Compliance</a></li>
+                    <li><a href="#"><span class="menu-icon">👤</span> Meu Perfil</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Documentos Pendentes</h1></div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>João Silva</strong><span>Matrícula: 001234</span></div>
+                        <div class="user-avatar">JS</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="breadcrumb">
+                    <a href="dashboard.html">Dashboard</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <span>Documentos Pendentes</span>
+                </div>
+                <div class="flex-between mb-md">
+                    <h2>Documentos Pendentes <span class="badge badge-critica">5</span></h2>
+                </div>
+                <div class="filters">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Buscar documento..." id="searchInput">
+                    </div>
+                    <div class="filter-group">
+                        <select id="categoriaFilter">
+                            <option value="">Todas as Categorias</option>
+                            <option value="rh">RH</option>
+                            <option value="procedimentos">Procedimentos</option>
+                            <option value="epi">EPIs</option>
+                            <option value="aviso">Avisos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" onclick="filterByPriority('todas')">Todas</button>
+                    <button class="tab" onclick="filterByPriority('critica')">Crítica</button>
+                    <button class="tab" onclick="filterByPriority('alta')">Alta</button>
+                    <button class="tab" onclick="filterByPriority('media')">Média</button>
+                    <button class="tab" onclick="filterByPriority('baixa')">Baixa</button>
+                </div>
+                <div class="section">
+                    <ul class="document-list">
+                        <li class="document-item" data-priority="critica" data-category="rh">
+                            <div class="document-info">
+                                <h3 class="document-title">Código de Conduta e Ética</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-rh">RH</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 02/10/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 3 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Abrir</a></div>
+                        </li>
+                        <li class="document-item" data-priority="critica" data-category="procedimentos">
+                            <div class="document-info">
+                                <h3 class="document-title">Procedimento de Segurança em Altura</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-procedimentos">Procedimentos</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 01/10/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 2 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Abrir</a></div>
+                        </li>
+                        <li class="document-item" data-priority="critica" data-category="epi">
+                            <div class="document-info">
+                                <h3 class="document-title">Uso Obrigatório de EPIs - Atualização</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-epi">EPIs</span>
+                                    <span class="badge badge-critica">CRÍTICA</span>
+                                    <span>Publicado: 30/09/2025</span>
+                                    <span style="color: var(--critico); font-weight: 600;">⚠️ Vence em 1 dia</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-primary">Abrir</a></div>
+                        </li>
+                        <li class="document-item" data-priority="alta" data-category="rh">
+                            <div class="document-info">
+                                <h3 class="document-title">Política de Sustentabilidade 2025</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-rh">RH</span>
+                                    <span class="badge badge-alta">ALTA</span>
+                                    <span>Publicado: 28/09/2025</span>
+                                    <span style="color: var(--alerta); font-weight: 600;">Vence em 7 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-secondary">Abrir</a></div>
+                        </li>
+                        <li class="document-item" data-priority="media" data-category="aviso">
+                            <div class="document-info">
+                                <h3 class="document-title">Comunicado: Férias Coletivas Dezembro/2025</h3>
+                                <div class="document-meta">
+                                    <span class="badge badge-aviso">Aviso</span>
+                                    <span class="badge badge-media">MÉDIA</span>
+                                    <span>Publicado: 25/09/2025</span>
+                                    <span>Vence em 14 dias</span>
+                                </div>
+                            </div>
+                            <div class="document-actions"><a href="leitura-documento.html" class="btn btn-secondary">Abrir</a></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        function filterByPriority(priority) {
+            const items = document.querySelectorAll('.document-item');
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            items.forEach(item => {
+                if (priority === 'todas' || item.dataset.priority === priority) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.document-item');
+            items.forEach(item => {
+                const title = item.querySelector('.document-title').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        document.getElementById('categoriaFilter').addEventListener('change', function(e) {
+            const category = e.target.value;
+            const items = document.querySelectorAll('.document-item');
+            items.forEach(item => {
+                if (category === '' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

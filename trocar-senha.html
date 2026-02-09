@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trocar Senha - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .password-strength {
+            height: 4px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+        .strength-weak { width: 33%; background: #EF4444; }
+        .strength-medium { width: 66%; background: #F59E0B; }
+        .strength-strong { width: 100%; background: #10B981; }
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #6B7280;
+        }
+        .requirement.met {
+            color: #10B981;
+        }
+        .requirement-icon {
+            font-size: 16px;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tips-list li {
+            padding: 12px;
+            background: #F9FAFB;
+            border-left: 3px solid var(--azul-principal);
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+                    <li><a href="documentos-pendentes.html"><span class="menu-icon">📄</span> Meus Documentos</a></li>
+                    <li><a href="trocar-senha.html" class="active"><span class="menu-icon">🔐</span> Trocar Senha</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Trocar Senha</h1></div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>João Silva</strong><span>Matrícula: 001234</span></div>
+                        <div class="user-avatar">JS</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="form-container">
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>🔐</span> Alterar Senha</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="form-grid full">
+                                    <div class="form-group">
+                                        <label class="form-label">Senha Atual <span class="required">*</span></label>
+                                        <input type="password" class="form-input" id="senhaAtual" placeholder="Digite sua senha atual">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Nova Senha <span class="required">*</span></label>
+                                        <input type="password" class="form-input" id="novaSenha" placeholder="Digite a nova senha" oninput="validatePassword()">
+                                        <div class="password-strength">
+                                            <div class="password-strength-bar" id="strengthBar"></div>
+                                        </div>
+                                        <small id="strengthText" style="color: #6B7280; font-size: 12px; margin-top: 4px; display: block;"></small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Confirmar Nova Senha <span class="required">*</span></label>
+                                        <input type="password" class="form-input" id="confirmarSenha" placeholder="Digite a nova senha novamente">
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="showPassword" onchange="togglePasswordVisibility()">
+                                        <label for="showPassword">Mostrar senhas</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-section">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📊</span> Requisitos de Segurança</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content active">
+                            <div class="accordion-body">
+                                <div class="requirement" id="req-length">
+                                    <span class="requirement-icon">⭕</span>
+                                    <span>Mínimo de 8 caracteres</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <span class="requirement-icon">⭕</span>
+                                    <span>Pelo menos uma letra maiúscula</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <span class="requirement-icon">⭕</span>
+                                    <span>Pelo menos uma letra minúscula</span>
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <span class="requirement-icon">⭕</span>
+                                    <span>Pelo menos um número</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <span class="requirement-icon">⭕</span>
+                                    <span>Pelo menos um caractere especial (@#$%&*)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-section">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>📜</span> Histórico de Alterações</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <div class="history-item">
+                                    <span>Senha alterada com sucesso</span>
+                                    <span style="color: #6B7280; font-size: 14px;">15/09/2025 10:30</span>
+                                </div>
+                                <div class="history-item">
+                                    <span>Senha resetada pelo admin</span>
+                                    <span style="color: #6B7280; font-size: 14px;">10/08/2025 14:20</span>
+                                </div>
+                                <div class="history-item">
+                                    <span>Senha alterada com sucesso</span>
+                                    <span style="color: #6B7280; font-size: 14px;">05/06/2025 09:15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-section">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title"><span>💡</span> Dicas de Segurança</div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul class="tips-list">
+                                    <li>✅ Use senhas diferentes para cada sistema</li>
+                                    <li>✅ Evite usar informações pessoais óbvias</li>
+                                    <li>✅ Troque sua senha regularmente (a cada 90 dias)</li>
+                                    <li>✅ Nunca compartilhe sua senha com ninguém</li>
+                                    <li>✅ Use um gerenciador de senhas para armazenar com segurança</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <a href="dashboard.html" class="btn btn-secondary">❌ Cancelar</a>
+                        <button class="btn btn-primary" onclick="alterarSenha()">🔐 Alterar Senha</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal-overlay" id="successModal" onclick="handleOverlayClick(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">✅ Senha alterada com sucesso!</h2>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; color: #6B7280;">Sua senha foi atualizada. Use a nova senha no próximo login.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" style="width: 100%;" onclick="closeModal()">✅ Entendi</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleAccordion(h){h.classList.toggle('active');h.nextElementSibling.classList.toggle('active')}
+        function validatePassword(){
+            const senha=document.getElementById('novaSenha').value;
+            const bar=document.getElementById('strengthBar');
+            const text=document.getElementById('strengthText');
+            let strength=0;
+            const reqs={
+                length:senha.length>=8,
+                uppercase:/[A-Z]/.test(senha),
+                lowercase:/[a-z]/.test(senha),
+                number:/[0-9]/.test(senha),
+                special:/[@#$%&*]/.test(senha)
+            };
+            Object.keys(reqs).forEach(key=>{
+                const el=document.getElementById('req-'+key);
+                if(reqs[key]){
+                    el.classList.add('met');
+                    el.querySelector('.requirement-icon').textContent='✅';
+                    strength++;
+                }else{
+                    el.classList.remove('met');
+                    el.querySelector('.requirement-icon').textContent='⭕';
+                }
+            });
+            bar.className='password-strength-bar';
+            if(strength<=2){bar.classList.add('strength-weak');text.textContent='Força: Fraca';text.style.color='#EF4444'}
+            else if(strength<=4){bar.classList.add('strength-medium');text.textContent='Força: Média';text.style.color='#F59E0B'}
+            else{bar.classList.add('strength-strong');text.textContent='Força: Forte';text.style.color='#10B981'}
+        }
+        function togglePasswordVisibility(){
+            const fields=['senhaAtual','novaSenha','confirmarSenha'];
+            const checked=document.getElementById('showPassword').checked;
+            fields.forEach(id=>document.getElementById(id).type=checked?'text':'password');
+        }
+        function alterarSenha(){
+            const atual=document.getElementById('senhaAtual').value;
+            const nova=document.getElementById('novaSenha').value;
+            const confirmar=document.getElementById('confirmarSenha').value;
+            if(!atual||!nova||!confirmar){alert('⚠️ Preencha todos os campos!');return}
+            if(nova!==confirmar){alert('⚠️ As senhas não coincidem!');return}
+            if(nova.length<8){alert('⚠️ A senha deve ter no mínimo 8 caracteres!');return}
+            document.getElementById('successModal').classList.add('active');
+        }
+        function closeModal(){
+            document.getElementById('successModal').classList.remove('active');
+            window.location.href='dashboard.html';
+        }
+        function handleOverlayClick(e){if(e.target.id==='successModal')closeModal()}
+    </script>
+</body>
+</html>

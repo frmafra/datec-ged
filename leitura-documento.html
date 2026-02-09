@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitura de Documento - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content" style="margin-left: 0;">
+            <header class="header">
+                <div class="header-left">
+                    <a href="documentos-pendentes.html" class="btn btn-secondary btn-small">← Voltar</a>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name"><strong>João Silva</strong><span>Matrícula: 001234</span></div>
+                        <div class="user-avatar">JS</div>
+                    </div>
+                </div>
+            </header>
+            <div class="content">
+                <div class="breadcrumb">
+                    <a href="dashboard.html">Dashboard</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <a href="documentos-pendentes.html">Documentos</a>
+                    <span class="breadcrumb-separator">›</span>
+                    <span>Código de Conduta e Ética</span>
+                </div>
+                <div class="document-viewer">
+                    <div class="document-header">
+                        <h1>Código de Conduta e Ética</h1>
+                        <div class="document-meta-info">
+                            <div class="meta-item">
+                                <span class="meta-label">Categoria</span>
+                                <span class="meta-value"><span class="badge badge-rh">RH</span></span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Versão</span>
+                                <span class="meta-value">2.0</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Publicado em</span>
+                                <span class="meta-value">02/10/2025</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Prazo</span>
+                                <span class="meta-value" style="color: var(--critico);">Vence em 3 dias</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Assinatura</span>
+                                <span class="meta-value">✓ Requerida</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="document-content">
+                        <h3>1. Introdução</h3>
+                        <p>Este Código de Conduta e Ética da Datec Construção e Infraestrutura LTDA estabelece os princípios e diretrizes que devem nortear o comportamento de todos os colaboradores, fornecedores e parceiros em suas relações com a empresa, clientes e sociedade.</p>
+                        <p>A Datec, com seus 47 anos de história e tradição no mercado de construção civil e infraestrutura, reconhece a importância de manter os mais altos padrões éticos em todas as suas operações e relacionamentos comerciais.</p>
+                        <h3>2. Valores Fundamentais</h3>
+                        <p>Nossa empresa se fundamenta nos seguintes valores essenciais:</p>
+                        <p><strong>Integridade:</strong> Agir com honestidade, transparência e consistência em todas as situações, mesmo quando ninguém estiver observando. A integridade é a base de nossa reputação e confiança conquistadas ao longo de décadas.</p>
+                        <p><strong>Respeito:</strong> Tratar todas as pessoas com dignidade, consideração e empatia, independentemente de sua posição, origem, gênero, raça, religião ou orientação. Valorizamos a diversidade e promovemos um ambiente inclusivo.</p>
+                        <p><strong>Responsabilidade:</strong> Assumir as consequências de nossas ações e decisões, comprometendo-nos com a excelência em tudo o que fazemos. Cada colaborador é responsável por manter os padrões de qualidade e segurança da Datec.</p>
+                        <h3>3. Conduta Profissional</h3>
+                        <p>Todos os colaboradores devem manter um comportamento profissional exemplar, que inclui pontualidade, assiduidade, apresentação pessoal adequada e comunicação respeitosa em todas as interações.</p>
+                        <h3>4. Segurança e Saúde no Trabalho</h3>
+                        <p>A segurança é prioridade absoluta na Datec. Todos os colaboradores devem conhecer e cumprir rigorosamente todas as normas de segurança aplicáveis às suas funções e ao ambiente de trabalho.</p>
+                        <h3>5. Disposições Finais</h3>
+                        <p>O descumprimento deste Código de Conduta e Ética poderá resultar em medidas disciplinares, que variam desde advertência verbal até a rescisão do contrato de trabalho por justa causa, dependendo da gravidade da infração.</p>
+                        <p style="margin-top: 32px; font-weight: 600;">Datec Construção e Infraestrutura LTDA<br>Versão 2.0 - Outubro de 2025</p>
+                    </div>
+                </div>
+            </div>
+            <div class="document-footer">
+                <div class="footer-content">
+                    <div class="reading-time">
+                        <span>⏱️</span>
+                        <span>Tempo de leitura: <strong>00:03:45</strong></span>
+                    </div>
+                    <div class="confirmation-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="check1" onchange="validateCheckboxes()">
+                            <label for="check1">Li e compreendi todo o conteúdo deste documento</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="check2" onchange="validateCheckboxes()">
+                            <label for="check2">Concordo em seguir todas as diretrizes estabelecidas</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="check3" onchange="validateCheckboxes()">
+                            <label for="check3">Entendo que este registro tem validade jurídica</label>
+                        </div>
+                    </div>
+                    <button id="btnAssinar" class="btn btn-success btn-large" disabled onclick="assinarDocumento()">🖊️ Assinar Digitalmente</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="modalSucesso" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-icon">✅</div>
+            <h2>Documento assinado com sucesso!</h2>
+            <p style="font-size: 14px; color: var(--cinza); margin-top: 8px;"><strong>Data/Hora:</strong> 04/10/2025 - 14:35:22</p>
+            <p style="margin-top: 16px;">Um e-mail de confirmação foi enviado para seu endereço cadastrado.</p>
+            <div class="modal-actions">
+                <a href="dashboard.html" class="btn btn-primary">Voltar ao Dashboard</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        function validateCheckboxes() {
+            const check1 = document.getElementById('check1').checked;
+            const check2 = document.getElementById('check2').checked;
+            const check3 = document.getElementById('check3').checked;
+            const btnAssinar = document.getElementById('btnAssinar');
+            if (check1 && check2 && check3) {
+                btnAssinar.disabled = false;
+            } else {
+                btnAssinar.disabled = true;
+            }
+        }
+        function assinarDocumento() {
+            const modal = document.getElementById('modalSucesso');
+            modal.classList.add('active');
+        }
+        document.getElementById('modalSucesso').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

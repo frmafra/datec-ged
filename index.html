@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo">DATEC</div>
+                <h1>Sistema GED - Intranet</h1>
+                <p class="subtitle">Gerenciamento Eletrônico de Documentos</p>
+            </div>
+            <form class="login-form" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label for="matricula">Matrícula</label>
+                    <input type="text" id="matricula" name="matricula" placeholder="Ex: 001234" required>
+                    <small style="color: #6B7280; font-size: 12px; margin-top: 4px; display: block;">
+                        💡 Use "admin" para acesso administrativo
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="lembrar">
+                        <span>Lembrar-me</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Entrar</button>
+                <div class="form-footer">
+                    <a href="#" class="link-secondary">Esqueci minha senha</a>
+                </div>
+            </form>
+        </div>
+        <footer class="login-footer">
+            <p>© 2025 Datec Engenharia - 47 anos de história</p>
+        </footer>
+    </div>
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const matricula = document.getElementById('matricula').value.toLowerCase().trim();
+            const senha = document.getElementById('senha').value;
+            
+            // Verificar se é admin
+            if (matricula === 'admin') {
+                // Redirecionar para painel administrativo
+                window.location.href = 'admin.html';
+            } else {
+                // Redirecionar para dashboard do usuário
+                window.location.href = 'dashboard.html';
+            }
+            
+            return false;
+        }
+    </script>
+</body>
+</html>

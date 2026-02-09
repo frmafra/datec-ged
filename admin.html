@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Sistema GED Datec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-logo">DATEC</div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="admin.html" class="active"><span class="menu-icon">📄</span> Documentos</a></li>
+                    <li><a href="cadastro-colaborador.html"><span class="menu-icon">👥</span> Colaboradores</a></li>
+                    <li><a href="gestao-senhas-admin.html"><span class="menu-icon">🔐</span> Gestão de Senhas</a></li>
+                    <li><a href="metricas.html"><span class="menu-icon">📊</span> Relatórios</a></li>
+                    <li><a href="#"><span class="menu-icon">⚙️</span> Configurações</a></li>
+                    <li><a href="index.html"><span class="menu-icon">🚪</span> Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left"><h1 class="header-title">Painel Administrativo</h1></div>
+                <div class="header-right">
+                    <a href="#" class="btn btn-primary">+ Novo Documento</a>
+                    <div class="user-info">
+                        <div class="user-name"><strong>Admin</strong><span>Gestão GED</span></div>
+                        <div class="user-avatar">AD</div>
+                    </div>
+                    <a href="index.html" class="btn btn-secondary btn-small">Sair</a>
+                </div>
+            </header>
+            <div class="content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Total Documentos</span><span class="card-icon">📄</span></div>
+                        <div class="card-value">145</div>
+                        <div class="card-label">documentos ativos</div>
+                        <div class="card-footer"><span style="color: var(--sucesso);">+12 este mês</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Colaboradores</span><span class="card-icon">👥</span></div>
+                        <div class="card-value">523</div>
+                        <div class="card-label">usuários cadastrados</div>
+                        <div class="card-footer">487 ativos</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Compliance Geral</span><span class="card-icon">📊</span></div>
+                        <div class="card-value">78%</div>
+                        <div class="card-label">índice médio</div>
+                        <div class="card-footer"><span style="color: var(--alerta);">Meta: 90%</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span class="card-title">Documentos Críticos</span><span class="card-icon">⚠️</span></div>
+                        <div class="card-value">12</div>
+                        <div class="card-label">pendentes urgentes</div>
+                        <div class="card-footer"><span style="color: var(--critico);">Requer atenção</span></div>
+                    </div>
+                </div>
+                <div class="section mb-md">
+                    <h2 class="section-title">Visão Geral - Últimos 30 dias</h2>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md);">
+                        <div style="text-align: center; padding: var(--spacing-md);">
+                            <div style="font-size: 36px; font-weight: 700; color: var(--azul-principal);">1.847</div>
+                            <div style="font-size: 14px; color: var(--cinza);">Visualizações</div>
+                        </div>
+                        <div style="text-align: center; padding: var(--spacing-md);">
+                            <div style="font-size: 36px; font-weight: 700; color: var(--sucesso);">1.203</div>
+                            <div style="font-size: 14px; color: var(--cinza);">Assinaturas</div>
+                        </div>
+                        <div style="text-align: center; padding: var(--spacing-md);">
+                            <div style="font-size: 36px; font-weight: 700; color: var(--critico);">89</div>
+                            <div style="font-size: 14px; color: var(--cinza);">Pendências Críticas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Documentos Recentes</h2>
+                        <div class="filter-group">
+                            <select><option>Todos os Status</option><option>Ativos</option><option>Arquivados</option></select>
+                            <select><option>Todas Categorias</option><option>RH</option><option>Procedimentos</option></select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Categoria</th>
+                                    <th>Status</th>
+                                    <th>Visualizações</th>
+                                    <th>Assinaturas</th>
+                                    <th>Compliance</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Código de Conduta e Ética</strong><br><span style="font-size: 12px; color: var(--cinza);">Publicado: 02/10/2025</span></td>
+                                    <td><span class="badge badge-rh">RH</span></td>
+                                    <td><span class="badge badge-sucesso">Ativo</span></td>
+                                    <td>487</td>
+                                    <td><strong>345 / 523</strong><br><span style="font-size: 12px; color: var(--cinza);">66%</span></td>
+                                    <td><div style="width: 100%; background: var(--borda); height: 8px; border-radius: 4px;"><div style="width: 66%; background: var(--alerta); height: 100%; border-radius: 4px;"></div></div></td>
+                                    <td><div class="table-actions"><button class="btn btn-secondary btn-small">📝 Editar</button><button class="btn btn-secondary btn-small">📊 Stats</button></div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Uso Obrigatório de EPIs</strong><br><span style="font-size: 12px; color: var(--cinza);">Publicado: 30/09/2025</span></td>
+                                    <td><span class="badge badge-epi">EPIs</span></td>
+                                    <td><span class="badge badge-sucesso">Ativo</span></td>
+                                    <td>501</td>
+                                    <td><strong>445 / 523</strong><br><span style="font-size: 12px; color: var(--cinza);">85%</span></td>
+                                    <td><div style="width: 100%; background: var(--borda); height: 8px; border-radius: 4px;"><div style="width: 85%; background: var(--sucesso); height: 100%; border-radius: 4px;"></div></div></td>
+                                    <td><div class="table-actions"><button class="btn btn-secondary btn-small">📝 Editar</button><button class="btn btn-secondary btn-small">📊 Stats</button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
